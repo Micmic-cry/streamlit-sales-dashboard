@@ -1,0 +1,21 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# PyCharm/IDE Files
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Byte-compiled / optimal / temporary files
+__pycache__/
+
+# Streamlit Cache Directory
+.streamlit/
+
+# Logs and Deployment
+*.log
+dist/
+build/
