@@ -193,17 +193,19 @@ else:
 
     # Optional: Display a sample of the filtered raw data
     st.subheader("Filtered Data Sample")
+    data_cols = [col for col in
+                 ['OrderDate', 'OrderNumber', 'Sales Channel', 'Order Quantity', 'Unit Price', 'Discount Applied',
+                  'Revenue', 'Gross Margin'] if col in df_filtered.columns]
+
+    # Use the full df_filtered dataframe
     st.dataframe(
-        df_filtered[
-            [
-                "OrderDate",
-                "OrderNumber",
-                "Sales Channel",
-                "Order Quantity",
-                "Unit Price",
-                "Discount Applied",
-                "Revenue",
-                "Gross Margin",
-            ]
-        ].head(10)
+        df_filtered[data_cols],  # <<< REMOVED .head(10)
+        use_container_width=True,
+        # The column_config (formatting) remains here
+        column_config={
+            "Unit Price": st.column_config.NumberColumn("Unit Price ($)", format="$%.2f"),
+            "Discount Applied": st.column_config.NumberColumn("Discount Applied (%)", format="%.1f%%"),
+            "Revenue": st.column_config.NumberColumn("Revenue ($)", format="$%.2f"),
+            "Gross Margin": st.column_config.NumberColumn("Gross Margin ($)", format="$%.2f"),
+        }
     )
